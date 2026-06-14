@@ -1,0 +1,44 @@
+{
+    "flujos": [
+        {
+            "flujo": "F1",
+            "nombre": "Inscripción de Materias",
+            "descripcion": "Trámite para inscribirse en materias del semestre"
+        },
+        {
+            "flujo": "F2",
+            "nombre": "Emisión de Certificado de Notas",
+            "descripcion": "Solicitud y emisión de certificado oficial de notas"
+        }
+    ],
+    "procesos": [
+        { "flujo": "F1", "proceso": "P1", "nombre": "Llenar formulario",           "rol": "alumno",  "tipo": "N", "vista": "formulario",   "revisable": 1, "genera_resultado": 0 },
+        { "flujo": "F1", "proceso": "P2", "nombre": "Revisión asesor",             "rol": "asesor",  "tipo": "N", "vista": "revision",      "revisable": 0, "genera_resultado": 0 },
+        { "flujo": "F1", "proceso": "P3", "nombre": "Registro kardex",             "rol": "kardex",  "tipo": "N", "vista": "registro",      "revisable": 0, "genera_resultado": 1 },
+        { "flujo": "F1", "proceso": "P4", "nombre": "Inscripción aprobada",        "rol": "alumno",  "tipo": "F", "vista": "aprobado",      "revisable": 0, "genera_resultado": 0 },
+        { "flujo": "F1", "proceso": "P5", "nombre": "Devuelto con observaciones",  "rol": "alumno",  "tipo": "F", "vista": "rechazado",     "revisable": 0, "genera_resultado": 1 },
+
+        { "flujo": "F2", "proceso": "P1", "nombre": "Solicitar certificado",       "rol": "alumno",  "tipo": "N", "vista": "solicitud",     "revisable": 1, "genera_resultado": 0 },
+        { "flujo": "F2", "proceso": "P2", "nombre": "Verificar requisitos",        "rol": "asesor",  "tipo": "N", "vista": "verificacion",  "revisable": 0, "genera_resultado": 0 },
+        { "flujo": "F2", "proceso": "P3", "nombre": "Emitir certificado",          "rol": "kardex",  "tipo": "N", "vista": "emision",       "revisable": 0, "genera_resultado": 1 },
+        { "flujo": "F2", "proceso": "P4", "nombre": "Certificado entregado",       "rol": "alumno",  "tipo": "F", "vista": "entregado",     "revisable": 0, "genera_resultado": 0 },
+        { "flujo": "F2", "proceso": "P5", "nombre": "Solicitud rechazada",         "rol": "alumno",  "tipo": "F", "vista": "rechazado",     "revisable": 0, "genera_resultado": 1 }
+    ],
+    "transiciones": [
+        { "flujo": "F1", "proceso_actual": "P1", "accion": "Enviar solicitud",    "proceso_siguiente": "P2" },
+        { "flujo": "F1", "proceso_actual": "P2", "accion": "Aprobar",             "proceso_siguiente": "P3" },
+        { "flujo": "F1", "proceso_actual": "P2", "accion": "Devolver",            "proceso_siguiente": "P5" },
+        { "flujo": "F1", "proceso_actual": "P3", "accion": "Confirmar registro",  "proceso_siguiente": "P4" },
+
+        { "flujo": "F2", "proceso_actual": "P1", "accion": "Enviar solicitud",    "proceso_siguiente": "P2" },
+        { "flujo": "F2", "proceso_actual": "P2", "accion": "Aprobar",             "proceso_siguiente": "P3" },
+        { "flujo": "F2", "proceso_actual": "P2", "accion": "Rechazar",            "proceso_siguiente": "P5" },
+        { "flujo": "F2", "proceso_actual": "P3", "accion": "Emitir certificado",  "proceso_siguiente": "P4" }
+    ],
+    "usuarios": [
+        { "usuario": "est001",   "password": "$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi", "nombre": "Ana Quispe",       "rol": "alumno"  },
+        { "usuario": "est002",   "password": "$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi", "nombre": "Carlos Mamani",    "rol": "alumno"  },
+        { "usuario": "asesor01", "password": "$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi", "nombre": "Lic. Rosa Flores", "rol": "asesor"  },
+        { "usuario": "kardex01", "password": "$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi", "nombre": "Of. Juan Condori", "rol": "kardex"  }
+    ]
+}
